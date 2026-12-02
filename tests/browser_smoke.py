@@ -61,6 +61,10 @@ def main():
                 page.screenshot(path=screenshots/"mobile.png")
                 page.locator(".plot-row").first.click()
                 assert "Fort Simpson" in page.locator("#detail-title").inner_text()
+                page.locator("label").filter(has_text="Across winters").click()
+                page.locator("#route").select_option("dettah-ice-road")
+                assert page.locator(".bar").count()==8
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 plain = browser.new_page(java_script_enabled=False)
                 plain.goto(url+"results/mackenzie-river-crossing-at-tsiigehtchic/")
                 assert "154" in plain.locator("tbody tr").first.inner_text()
