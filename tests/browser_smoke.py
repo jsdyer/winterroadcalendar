@@ -1,74 +1,75 @@
-"""Exercise the built starter at a project subpath in Chromium."""
+"""Exercise an accessible chart, navigation and its no-JavaScript route records at the Pages path."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import shutil
 import tempfile
-import sys
 import threading
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
-from build import build
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
-    def log_message(self, *args):
+    def log_message(self,*args):
         pass
 
 
 def main():
-    screenshots = ROOT / "browser-checks"
+    screenshots = ROOT/"browser-checks"
     screenshots.mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory() as temporary:
-        shutil.copytree(ROOT / "dist", Path(temporary) / "example-tool")
-        example = Path(temporary) / "preset-fixture"
-        example.mkdir()
-        shutil.copytree(ROOT / "web", example / "web")
-        shutil.copytree(ROOT / "examples/common-pages", example / "common-pages")
-        for name in ("tool.json", "README.md"):
-            shutil.copyfile(ROOT / name, example / name)
-        build(example)
-        server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=temporary))
-        threading.Thread(target=server.serve_forever, daemon=True).start()
+    with tempfile.TemporaryDirectory() as tmp:
+        shutil.copytree(ROOT/"dist",Path(tmp)/"winterroadcalendar")
+        server = ThreadingHTTPServer(("127.0.0.1",0),partial(QuietHandler,directory=tmp))
+        threading.Thread(target=server.serve_forever,daemon=True).start()
+        url = f"http://127.0.0.1:{server.server_port}/winterroadcalendar/"
         try:
             with sync_playwright() as p:
                 browser = p.chromium.launch()
-                page = browser.new_page(viewport={"width": 1280, "height": 1000})
+                page = browser.new_page(viewport={"width":1280,"height":900})
                 errors = []
-                page.on("pageerror", lambda error: errors.append(str(error)))
-                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
-                assert page.locator("#input").input_value() == "Halifax\nLangley\nHalifax\nVancouver"
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                assert "1 duplicate removed" in page.locator("#status").inner_text()
-                page.locator("#input").fill('<img src=x onerror="alert(1)">\n<img src=x onerror="alert(1)">')
-                assert page.locator("#output").input_value() == '<img src=x onerror="alert(1)">'
-                assert page.locator("img").count() == 0
-                page.locator("#clear").click()
-                assert page.locator("#output").input_value() == ""
-                assert "Paste one item per line" in page.locator("#status").inner_text()
-                page.locator("#sample").click()
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                page.screenshot(path=str(screenshots / "desktop.png"), full_page=True)
-                page.set_viewport_size({"width": 390, "height": 844})
-                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
-                assert page.locator("#input").bounding_box()["y"] < 844
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
-                page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
-                page.goto(f"http://127.0.0.1:{server.server_port}/preset-fixture/dist/remove-duplicate-cities/")
-                assert page.locator("#output").input_value() == "Vancouver\nHalifax\nCharlottetown"
-                page.locator("#input").fill("Surrey\nSurrey\nOttawa")
-                assert page.locator("#output").input_value() == "Surrey\nOttawa"
-                page.get_by_role("button", name="Restore example").click()
-                assert page.locator("#output").input_value() == "Vancouver\nHalifax\nCharlottetown"
-                assert not errors, errors
+                page.on("pageerror",lambda err: errors.append(str(err)))
+                page.goto(url)
+                page.locator("#detail").wait_for()
+                assert page.locator("#plot .bar").count()==4
+                assert "154" in page.locator("#facts").inner_text()
+                page.screenshot(path=screenshots/"desktop.png")
+                page.locator("#season").select_option("2006")
+                conflicted = page.get_by_role("button",name="Peel River Crossing,",exact=False)
+                conflicted.focus()
+                conflicted.press("Enter")
+                assert "out of order" in page.locator("#detail-note").inner_text()
+                assert conflicted.get_attribute("aria-pressed")=="true"
+                assert conflicted.evaluate("(b)=>b===document.activeElement")
+                page.locator("#category").select_option("Private Mining Roads")
+                assert page.locator(".plot-row").count()==1
+                page.locator("label").filter(has_text="Across winters").click()
+                page.locator("#route").select_option("whati-winter-road")
+                page.locator("#window").select_option("all")
+                assert page.locator(".plot-row").count()>=32
+                page.get_by_role("button",name="2024–25,",exact=False).click()
+                assert "highway" in page.locator("#detail-note").inner_text().lower()
+                page.reload();page.locator("#detail").wait_for()
+                assert page.locator("#route").input_value()=="whati-winter-road"
+                page.locator("#route-history").click()
+                assert "Whatì" in page.locator("h1").inner_text()
+                assert page.locator("tbody tr").count()>=32
+                page.set_viewport_size({"width":390,"height":844})
+                page.goto(url);page.locator("#detail").wait_for()
+                assert page.locator(".plot-row").first.bounding_box()["y"]<844
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                page.screenshot(path=screenshots/"mobile.png")
+                page.locator(".plot-row").first.click()
+                assert "Fort Simpson" in page.locator("#detail-title").inner_text()
+                plain = browser.new_page(java_script_enabled=False)
+                plain.goto(url+"results/mackenzie-river-crossing-at-tsiigehtchic/")
+                assert "154" in plain.locator("tbody tr").first.inner_text()
+                assert not errors,errors
                 browser.close()
-            print("Browser checks passed: project subpath, sample, clear, safe text and mobile layout")
         finally:
             server.shutdown()
+    print("Passed calendar, keyboard, source conflicts, filters, deep link, no-JS route guide and mobile checks.")
 
 
-if __name__ == "__main__":
+if __name__=="__main__":
     main()

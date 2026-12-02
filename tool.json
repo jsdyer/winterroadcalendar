@@ -1,16 +1,38 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "winterroadcalendar",
+  "title": "Winter Road Calendar",
+  "description": "Compare historical opening dates, closing dates and season lengths for Northwest Territories winter roads and ice crossings.",
+  "category": "places",
+  "tags": [
+    "Northwest Territories",
+    "winter roads",
+    "ice crossings",
+    "transportation history",
+    "Tsiigehtchic",
+    "Dettah"
+  ],
+  "icon": "map",
+  "url": "/winterroadcalendar/",
+  "source": "https://github.com/jsdyer/winterroadcalendar",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Historical opening and closing records from the NWT Bureau of Statistics and Department of Infrastructure.",
+    "probes": [
+      {
+        "label": "Source issued",
+        "url": "https://coolcode.ca/winterroadcalendar/data/status.json",
+        "path": [
+          "issued"
+        ],
+        "count_at": {
+          "path": [
+            "dated_records"
+          ],
+          "unit": "dated route-seasons"
+        }
+      }
+    ]
   }
 }

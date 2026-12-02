@@ -1,0 +1,12 @@
+{
+  "landing": "https://www.statsnwt.ca/en/node/1073",
+  "workbook": "https://www.statsnwt.ca/sites/default/files/documents/Table%20108-Winter%20Road%20Opening%20and%20Closing%20Dates%2C%201993_94%20to%202024.xlsx",
+  "issued": "2025-08-31",
+  "sheets": ["Winter Roads", "Ice Roads", "Ice Crossings", "Private Mining Roads"],
+  "display_names": {
+    "Mackenzie River Crossing at Tsiighetchic": "Mackenzie River Crossing at Tsiigehtchic"
+  },
+  "marker_notes": {
+    "**": "The Tłı̨chǫ Highway to Whatì opened on November 30, 2021."
+  }
+}

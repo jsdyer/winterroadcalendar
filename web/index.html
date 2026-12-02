@@ -1,40 +1,34 @@
 <!doctype html>
 <html lang="en-CA">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-  {{VISIT_COUNTER}}
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Northwest Territories winter road opening and closing dates · CoolCode</title>
+<meta name="description" content="{{DESCRIPTION}}"><meta name="theme-color" content="#183b43">
+<link rel="stylesheet" href="./style.css"><link rel="icon" href="./favicon.svg"><script type="module" src="./app.mjs"></script>
+{{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
-      </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
-</html>
+<a class="skip" href="#main">Skip to calendar</a>
+<header class="mast"><a href="https://coolcode.ca/" class="brand">CoolCode<span>.ca</span></a><nav aria-label="Page"><a href="#sources">Source notes</a><a href="https://www.inf.gov.nt.ca/en/services/highway-conditions-map-drivenwt">Current road conditions</a></nav></header>
+<main id="main">
+<div class="intro"><p class="place">Northwest Territories <span> / </span> Transportation history</p><h1>{{TITLE}}</h1><p>See when winter roads and river crossings opened and closed. Compare routes in one winter, or follow one route through the years.</p>{{COMMITMENTS}}</div>
+<section class="dashboard" aria-labelledby="chart-title">
+<div class="controls" id="filters" hidden>
+<fieldset class="view-switch"><legend>Comparison</legend><label><input type="radio" name="mode" value="routes" checked><span>Across routes</span></label><label><input type="radio" name="mode" value="winters"><span>Across winters</span></label></fieldset>
+<label class="field" id="season-field">Winter<select id="season"></select></label>
+<label class="field" id="category-field">Route type<select id="category"></select></label>
+<label class="field" id="route-field" hidden>Route<select id="route"></select></label>
+<label class="field" id="window-field" hidden>Winters shown<select id="window"><option value="8">Latest 8</option><option value="16">Latest 16</option><option value="all">All winters</option></select></label>
+</div>
+<div class="chart"><div class="chart-head"><div><p class="plot-scope" id="plot-scope">Historical season calendar</p><h2 id="chart-title">Opening and closing dates</h2></div><div class="legend"><span class="sample-line"></span> Recorded interval</div></div>
+<p id="status" role="status" class="plot-summary">Choose a route history below to read the archive.</p>
+<div id="plot"></div>
+<div class="chart-foot">Calendar month across the winter <span>·</span> Select a row for its dates</div></div>
+<article id="detail" class="detail" aria-labelledby="detail-title" hidden><div><p id="detail-context"></p><h3 id="detail-title"></h3><a id="route-history">Read route history</a></div><dl id="facts"></dl><p id="detail-note"></p></article>
+</section>
+<noscript><p>The route guides below include each winter’s dates and source notes.</p></noscript>
+<section id="archive" class="archive"><h2>Route histories</h2><p><!-- archive-summary --> Choose a route for its complete year-by-year record.</p><div class="directory"><!-- route-directory --></div><a href="results/">All route histories</a></section>
+<!-- common-use-links -->
+<section id="sources" class="sources"><h2>Reading the archive</h2><p>Each bar connects the first opening and final closing date listed for a season. The workbook gives no day-by-day history of temporary closures, vehicle limits or ice conditions. For travel today, check <a href="https://www.inf.gov.nt.ca/en/services/highway-conditions-map-drivenwt">DriveNWT</a>.</p><p><!-- source-description --> Private mining roads are identified separately. Where dates conflict with their labelled winter, the route history preserves the original entries and the chart omits the bar.</p><p>Explore the <a href="https://www.statsnwt.ca/en/node/1073">Bureau of Statistics source workbook</a>, <a href="https://www.gov.nt.ca/en/terms">GNWT terms of use</a> or <a href="data/winter-road-seasons.csv" download>download the historical dates (CSV)</a>. Source data © Government of the Northwest Territories.</p><p>Selections stay in your browser. The address records the selected view so you can share it.</p></section>
+</main><footer><a href="https://coolcode.ca/">CoolCode.ca</a><a href="{{SOURCE_URL}}">Source code</a>{{ISSUE_LINK}}</footer>
+</body></html>
