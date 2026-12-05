@@ -75,6 +75,18 @@ def generate(stage, tool):
     index = stage / "index.html"
     page = index.read_text().replace("<!-- route-directory -->",route_links(routes,"results/")).replace("<!-- archive-summary -->",count)
     page = page.replace("<!-- source-description -->", f"The NWT Bureau of Statistics issued this Department of Infrastructure series on {shown(source['issued'])}. It contains {dated} dated route-seasons.")
+    reference_path = stage / "data/reference-status.json"
+    reference_note = ""
+    if reference_path.is_file():
+        reference = json.loads(reference_path.read_text(encoding="utf-8"))
+        reference_note = (
+            '<p><strong>Newer GNWT Infrastructure reference.</strong> '
+            f'<a href="{escape(reference["pdf"], quote=True)}">Historical dates through {escape(reference["latest_winter"])} (PDF)</a>, '
+            f'updated {shown(reference["updated"])}. '
+            f'<a href="{escape(reference["index"], quote=True)}">Publisher’s index</a>. '
+            'The chart and CSV use the Bureau of Statistics workbook.</p>'
+        )
+    page = page.replace("<!-- infrastructure-reference -->", reference_note)
     if "mackenzie-river-crossing-at-tsiigehtchic" in routes:
         records_here = routes["mackenzie-river-crossing-at-tsiigehtchic"]["seasons"]
         year, (op, cl, days, _) = next((y,r) for y,r in sorted(records_here.items(),reverse=True) if r[3]=="recorded")

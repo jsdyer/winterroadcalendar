@@ -41,6 +41,11 @@ class ArchiveTests(unittest.TestCase):
             tool = json.loads((ROOT/"tool.json").read_text())
             generate(stage,tool)
             archive = json.loads((stage/"data/history.json").read_text())
+            reference = json.loads((stage/"data/reference-status.json").read_text())
+            page = (stage/"index.html").read_text()
+            self.assertIn(reference["pdf"], page)
+            self.assertIn(reference["latest_winter"], page)
+            self.assertIn('"datePublished": "' + archive["source"]["issued"] + '"', page)
             routes = archive["routes"]
             total = sum(len(r["seasons"]) for r in routes.values())
             with (stage/"data/winter-road-seasons.csv").open() as f:

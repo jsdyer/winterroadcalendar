@@ -16,6 +16,10 @@ The edition includes 511 internally consistent records, 24 unavailable entries, 
 
 The browser filters a bundled snapshot. Shared URLs contain the selected view. No location permission, account or third-party lookup is required.
 
+GNWT Infrastructure separately publishes a [PDF of historical opening and closing dates through 2025–26](https://www.inf.gov.nt.ca/sites/inf/files/resources/historical_open_and_close_dates_of_winter_roads_ice_roads_and_ice_crossings_2026_0.pdf), updated November 17, 2026. [Its index](https://www.inf.gov.nt.ca/en/services/highways-ferries-and-winter-roads/winter-roads-average-openclose-dates) is checked monthly for the reviewed PDF link. The calendar and CSV draw from the Bureau of Statistics workbook. The `checked_at` field in `web/data/reference-status.json` records successful link verification independently of either source edition.
+
+Run the **Browser tool · Check and publish** workflow on `main`, or run `python3 scripts/check_reference.py` locally, to verify the Infrastructure link sooner. If GNWT changes the PDF link, review the new coverage and update `infrastructure_reference` in `config/source.json`. Retain the previously verified metadata until the publisher's new reference passes the check. The workbook import remains a separate, manual process.
+
 ## Expand or customize
 
 The offline build reads `web/data/history.json`. In `config/source.json`, set `landing`, `workbook` and `issued` to the official metadata for a new edition. For an extra listed sheet, append its exact name to `sheets`, for example `"Additional Roads"` if the publisher adds such a worksheet. New columns and seasons using the existing Open/Close/Days structure are discovered automatically. Put verified spelling aliases under `display_names` and a publisher's footnote text under its literal `marker_notes` key. Inspect changed source footnotes and years before committing a replacement snapshot.

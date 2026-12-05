@@ -19,6 +19,7 @@
   "data_info": {
     "mode": "snapshot",
     "detail": "Historical opening and closing records from the NWT Bureau of Statistics and Department of Infrastructure.",
+    "cadence": "Monthly link checks for the GNWT PDF reference. Historical workbook imported after review.",
     "probes": [
       {
         "label": "Source issued",
@@ -32,6 +33,11 @@
           ],
           "unit": "dated route-seasons"
         }
+      },
+      {
+        "label": "GNWT Infrastructure reference link checked",
+        "url": "https://coolcode.ca/winterroadcalendar/data/reference-status.json",
+        "path": ["checked_at"]
       }
     ]
   }

@@ -3,25 +3,38 @@ on:
   pull_request:
   push:
     branches: [main]
+  schedule:
+    - cron: '29 9 7 * *'
   workflow_dispatch:
+concurrency:
+  group: browser-tool-${{ github.ref }}
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      CHECK_REFERENCE: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') }}
     outputs:
       publish: ${{ steps.identity.outputs.publish }}
     steps:
       - uses: actions/checkout@v7
         with:
-          persist-credentials: false
+          ref: ${{ github.event_name == 'pull_request' && github.sha || github.ref }}
+          persist-credentials: ${{ env.CHECK_REFERENCE == 'true' }}
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
+      - name: Check GNWT Infrastructure reference link
+        if: env.CHECK_REFERENCE == 'true'
+        run: python3 scripts/check_reference.py
       - name: Test the application
         run: node --test tests/*.test.mjs
       - name: Test the builder
@@ -60,6 +73,16 @@ jobs:
           path: dist/
           include-hidden-files: true
           retention-days: 7
+      - name: Save verified reference metadata
+        if: env.CHECK_REFERENCE == 'true'
+        run: |
+          git add web/data/reference-status.json
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Verify GNWT Infrastructure reference link'
+            git push origin HEAD:main
+          fi
       - name: Package Pages site
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && steps.identity.outputs.publish == 'true'
         uses: actions/upload-pages-artifact@v5
