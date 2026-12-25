@@ -4,15 +4,49 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Northwest Territories winter road opening and closing dates · CoolCode</title>
 <meta name="description" content="{{DESCRIPTION}}"><meta name="theme-color" content="#183b43">
-<link rel="stylesheet" href="./style.css"><link rel="icon" href="./favicon.svg"><script type="module" src="./app.mjs"></script>
+<link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./winters.css"><link rel="icon" href="./favicon.svg"><script type="module" src="./app.mjs"></script>
 {{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
 <a class="skip" href="#main">Skip to calendar</a>
-<header class="mast"><a href="https://coolcode.ca/" class="brand">CoolCode<span>.ca</span></a><nav aria-label="Page"><a href="#sources">Source notes</a><a href="https://www.inf.gov.nt.ca/en/services/highway-conditions-map-drivenwt">Current road conditions</a></nav></header>
+<header class="mast"><a href="https://coolcode.ca/" class="brand">CoolCode<span>.ca</span></a><nav aria-label="Page"><a href="#calendar">Calendar</a><a href="#sources">Sources</a><a href="https://drivenwt.ca/">Current road conditions</a></nav></header>
 <main id="main">
 <div class="intro"><p class="place">Northwest Territories <span> / </span> Transportation history</p><h1>{{TITLE}}</h1><p>See when winter roads and river crossings opened and closed. Compare routes in one winter, or follow one route through the years.</p>{{COMMITMENTS}}</div>
-<section class="dashboard" aria-labelledby="chart-title">
+<button type="button" id="win-invite" hidden>Two March 16 closings, 50 days’ difference. Compare winters →</button>
+<section id="winters" hidden aria-labelledby="win-title">
+ <div class="win-copy">
+  <div class="win-kicker">NWT · Compare two winters</div>
+  <h2 id="win-title" tabindex="-1"></h2>
+  <div id="win-kinds" role="group" aria-label="Match on">
+    <button data-match="close">Same closing</button><button data-match="open">Same opening</button><button data-match="length">Same length</button>
+  </div>
+  <label>Road or crossing<select id="win-route"></select></label>
+  <label>Winter pair<select id="win-years"></select></label>
+  <div class="win-row"><button id="win-next">Next pair</button><span id="win-match-count"></span></div>
+  <p id="win-missing" hidden>That comparison isn’t available. Showing another match.</p>
+ </div>
+ <div class="win-scene">
+  <div class="win-art" aria-hidden="true"></div>
+  <div class="win-plot">
+   <div class="win-row"><strong id="win-season-0"></strong><b id="win-days-0"></b></div>
+   <div id="win-dates-0"></div><div class="win-route"><i id="win-bar-0"></i></div>
+   <div class="win-row"><strong id="win-season-1"></strong><b id="win-days-1"></b></div>
+   <div id="win-dates-1"></div><div class="win-route"><i id="win-bar-1"></i></div>
+   <div class="win-scale">Shared calendar · <span id="win-range"></span></div>
+   <p id="win-answer" role="status"></p>
+   <a id="win-share">Link to this pair</a>
+  </div>
+ </div>
+ <details>
+  <summary>See every winter and check the source</summary>
+  <p>The GNWT Department of Infrastructure <a id="win-origin">issued this workbook</a> on <span id="win-issued"></span>. Each span is the closing date minus the opening date. This does not tell us whether the road was usable every day. Bars line up by month and day, with room for February 29. The totals use the actual calendar for each year.</p>
+  <p>The table keeps unavailable and inconsistent dates out of the matches. Selected seasons are highlighted. The separate Bureau of Statistics calendar below keeps its original edition. For example, it includes Colville Lake in 2000–01, which this edition marks unavailable.</p>
+  <label>Route in the Infrastructure workbook<select id="win-archive"></select></label>
+  <div class="win-scroll" tabindex="0" role="region" aria-label="Infrastructure route history"><table><thead><tr><th>Winter</th><th>Opened</th><th>Closed</th><th>Days</th><th>Cells</th></tr></thead><tbody id="win-body"></tbody></table></div>
+  <p><a id="win-file">Open the original spreadsheet (XLSX)</a></p>
+ </details>
+</section>
+<section id="calendar" class="dashboard" aria-labelledby="chart-title">
 <div class="controls" id="filters" hidden>
 <fieldset class="view-switch"><legend>Comparison</legend><label><input type="radio" name="mode" value="routes" checked><span>Across routes</span></label><label><input type="radio" name="mode" value="winters"><span>Across winters</span></label></fieldset>
 <label class="field" id="season-field">Winter<select id="season"></select></label>
@@ -20,7 +54,7 @@
 <label class="field" id="route-field" hidden>Route<select id="route"></select></label>
 <label class="field" id="window-field" hidden>Winters shown<select id="window"><option value="8">Latest 8</option><option value="16">Latest 16</option><option value="all">All winters</option></select></label>
 </div>
-<div class="chart"><div class="chart-head"><div><p class="plot-scope" id="plot-scope">Historical season calendar</p><h2 id="chart-title">Opening and closing dates</h2></div><div class="legend"><span class="sample-line"></span> Recorded interval</div></div>
+<div class="chart"><div class="chart-head"><div><p class="plot-scope" id="plot-scope">Bureau of Statistics calendar</p><h2 id="chart-title">Opening and closing dates</h2></div><div class="legend"><span class="sample-line"></span> Recorded interval</div></div>
 <p id="status" role="status" class="plot-summary">Choose a route history below to read the archive.</p>
 <div id="plot"></div>
 <div class="chart-foot">Calendar month across the winter <span>·</span> Select a row for its dates</div></div>
@@ -29,7 +63,7 @@
 <noscript><p>The route guides below include each winter’s dates and source notes.</p></noscript>
 <section id="archive" class="archive"><h2>Route histories</h2><p><!-- archive-summary --> Choose a route for its complete year-by-year record.</p><div class="directory"><!-- route-directory --></div><a href="results/">All route histories</a></section>
 <!-- common-use-links -->
-<section id="sources" class="sources"><h2>Reading the archive</h2><p>Each bar connects the first opening and final closing date listed for a season. The workbook gives no day-by-day history of temporary closures, vehicle limits or ice conditions. For travel today, check <a href="https://www.inf.gov.nt.ca/en/services/highway-conditions-map-drivenwt">DriveNWT</a>.</p><p><!-- source-description --> Private mining roads are identified separately. Where dates conflict with their labelled winter, the route history preserves the original entries and the chart omits the bar.</p><p>Explore the <a href="https://www.statsnwt.ca/en/node/1073">Bureau of Statistics source workbook</a>, <a href="https://www.gov.nt.ca/en/terms">GNWT terms of use</a> or <a href="data/winter-road-seasons.csv" download>download the historical dates (CSV)</a>. Source data © Government of the Northwest Territories.</p>
+<section id="sources" class="sources"><h2>Reading the archive</h2><p>Each bar connects the first opening and final closing date listed for a season. The workbook gives no day-by-day history of temporary closures, vehicle limits or ice conditions. For travel today, check <a href="https://drivenwt.ca/">DriveNWT</a>.</p><p><!-- source-description --> Private mining roads are identified separately. Where dates conflict with their labelled winter, the route history preserves the original entries and the chart omits the bar.</p><p>Explore the <a href="https://www.statsnwt.ca/en/node/1073">Bureau of Statistics source workbook</a>, <a href="https://www.gov.nt.ca/en/terms">GNWT terms of use</a> or <a href="data/winter-road-seasons.csv" download>download the historical dates (CSV)</a>. Source data © Government of the Northwest Territories.</p>
 <!-- infrastructure-reference -->
 <p>Selections stay in your browser. The address records the selected view so you can share it.</p></section>
 </main><footer><a href="https://coolcode.ca/">CoolCode.ca</a><a href="{{SOURCE_URL}}">Source code</a>{{ISSUE_LINK}}</footer>

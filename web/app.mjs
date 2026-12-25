@@ -47,6 +47,7 @@ function start(archive) {
     }
     const url = new URL(location.href);
     url.search = p.toString();
+    if (url.hash==="#winters") url.hash="calendar";
     history.replaceState(null,"",url);
   }
   function selectRow(row,button,writeAddress) {
@@ -127,4 +128,21 @@ try {
   start(await response.json());
 } catch {
   $("status").textContent = "The interactive calendar could not load. The route histories below contain all published dates.";
+}
+
+
+// A new edition can fail independently of the original calendar.
+try {
+  const reference=await fetch(new URL('./data/reference-status.json',import.meta.url));
+  if(!reference.ok)throw new Error('Reference unavailable');
+  const {archive}=await reference.json();
+  if(!/^infrastructure-\d{4}-\d{2}-\d{2}\.json$/.test(archive))throw new Error('No reviewed archive');
+  const [response,{mount}]=await Promise.all([fetch(new URL('./data/'+archive,import.meta.url)),import('./winters.mjs')]);
+  if(!response.ok)throw new Error('Missing workbook');
+  mount(await response.json());
+} catch {
+  if (new URLSearchParams(location.search).has('pair')) {
+    const note=element('p','The comparison could not load. The separate calendar below uses the Bureau of Statistics edition.');
+    $('calendar').before(note);
+  }
 }

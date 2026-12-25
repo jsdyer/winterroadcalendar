@@ -1,0 +1,38 @@
+#win-invite{display:block;text-align:left;cursor:pointer;font:700 1rem/1.4 system-ui;margin-bottom:1rem;background:#143546;color:white;border:0;border-left:.4rem solid #ffad70;padding:1rem;width:100%}
+#win-invite[hidden],#winters[hidden]{display:none}
+#winters{background:#112e40;color:#eefafe;display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);border-radius:.85rem;overflow:hidden;margin-bottom:2rem;line-height:1.45;scroll-margin-top:.6rem}
+.win-copy,.win-plot{padding:clamp(1rem,2vw,1.65rem)}
+#winters h2{color:#fff7df;font:500 clamp(1.75rem,2.65vw,2.5rem)/1.07 Georgia,serif;margin:.55rem 0 1.15rem;letter-spacing:-.025em}
+.win-kicker{font:700 .76rem/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em;color:#90eed9}
+#winters label{display:block;font-weight:650;font-size:.9rem;min-width:0;margin-top:.85rem}
+#winters select{display:block;width:100%;min-width:0;max-width:100%;text-overflow:ellipsis;margin-top:.28rem;border:1px solid #8bb4c6;border-radius:.3rem;font:550 1rem system-ui;color:#0b2833;background:#f5faf7;min-height:43px;padding:6px .45em}
+#winters button{cursor:pointer;background:#173f55;border:1px solid #7093a5;border-radius:.35rem;color:#f3fbff;padding:.6rem .3rem;font:650 .88rem/1.2 system-ui;min-height:44px}
+#winters button:hover{text-decoration:underline}
+#winters button[aria-pressed=true]{background:#ffd394;color:#15293b;border-color:#ffd394}
+#winters :focus-visible,#win-invite:focus-visible{outline:3px solid #fcbb67;outline-offset:3px}
+#win-kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:.38rem}
+.win-row{display:flex;align-items:center;justify-content:space-between;gap:.65rem}
+.win-copy .win-row{margin-top:1.1rem;justify-content:flex-start;font-size:.87rem;color:#ccdee7}
+#win-next{flex:none;padding-inline:.88rem!important}
+.win-scene{background:#e1f3f4;color:#153045;display:flex;flex-direction:column}
+.win-art{background:url(winter.svg) center 55%/cover;min-height:clamp(6.5rem,11vw,10rem);flex:1}
+.win-plot{font-variant-numeric:tabular-nums;padding-top:1rem}
+.win-plot .win-row{font:700 1.17rem/1.45 ui-monospace,monospace}
+.win-plot .win-row b{font-size:1.36rem}
+.win-route{height:1.02rem;background:#c0dde0;border-radius:.25rem;position:relative;margin:.44rem 0 .86rem}
+.win-route i{background:#13646c;position:absolute;height:100%;border-radius:.25rem}
+#win-bar-1{background:#ad452f}
+.win-scale{font-size:.82rem;color:#375a64}
+#win-answer{font-size:1.1rem;font-weight:730;line-height:1.3;margin:.62rem 0}
+#win-share{font-weight:620}
+#winters details{grid-column:1/-1;border-top:1px solid #567585;padding:0 clamp(1rem,2vw,1.65rem);min-width:0}
+#winters summary{font-weight:650;cursor:pointer;padding:.9rem 0}
+#winters details p{max-width:88ch}
+#winters details a{color:#91eddf}
+.win-scroll{margin-top:1rem;overflow:auto;max-height:23rem;background:white;color:var(--ink)}
+#winters table{width:100%;text-align:left;white-space:nowrap;border-collapse:collapse}
+#winters th,#winters td{border-bottom:1px solid #c6dee1;padding:.6rem}
+#winters thead th{background:#d5e6e7;position:sticky;top:0}
+.win-mark{background:#ffddaa}
+@media(max-width:799px){#winters{grid-template-columns:minmax(0,1fr)}.win-art{min-height:5.75rem}#winters button{font-size:.8rem}#winters h2{margin-bottom:.65rem}.win-copy .win-row{margin-top:.65rem}#winters label{margin-top:.55rem}.win-plot .win-row,.win-plot .win-row b{font-size:1.03rem}.win-plot{font-size:.88rem}}
+@media(max-width:370px){#winters button{font-size:.76rem}.win-plot{padding:.8rem}.win-copy .win-row{font-size:.78rem}}

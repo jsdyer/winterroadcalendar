@@ -1,7 +1,8 @@
-"""Verify the publisher links to the reviewed GNWT Infrastructure reference PDF."""
+"""Verify the publisher links to the reviewed GNWT Infrastructure reference workbook."""
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 import json
+import hashlib
 from pathlib import Path
 from urllib.parse import urljoin
 from urllib.request import Request, urlopen
@@ -35,10 +36,10 @@ def main():
     reference = config["infrastructure_reference"]
     links = AnchorLinks(reference["index"])
     links.feed(read(reference["index"], 1024 * 1024).decode("utf-8"))
-    if reference["pdf"] not in links.urls:
-        raise ValueError("The GNWT index no longer links the reviewed PDF; review its replacement")
-    if read(reference["pdf"], 5) != b"%PDF-":
-        raise ValueError("The reviewed GNWT link did not return a PDF")
+    if reference["workbook"] not in links.urls:
+        raise ValueError("The GNWT index no longer links the reviewed workbook; review its replacement")
+    if hashlib.sha256(read(reference["workbook"], 5 * 1024 * 1024)).hexdigest() != reference["sha256"]:
+        raise ValueError("GNWT workbook changed. Review the new edition before advancing the check date.")
 
     status = {**reference, "checked_at": datetime.now(timezone.utc).date().isoformat()}
     path = ROOT / "web/data/reference-status.json"

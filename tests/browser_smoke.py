@@ -2,6 +2,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import os
 import shutil
 import tempfile
 import threading
@@ -25,10 +26,24 @@ def main():
         url = f"http://127.0.0.1:{server.server_port}/winterroadcalendar/"
         try:
             with sync_playwright() as p:
-                browser = p.chromium.launch()
+                browser = p.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
                 page = browser.new_page(viewport={"width":1280,"height":900})
                 errors = []
                 page.on("pageerror",lambda err: errors.append(str(err)))
+                for width in (320,1120):
+                    page.set_viewport_size({"width":width,"height":850})
+                    page.goto(url+"?pair=D.1997.2003&match=close#winters")
+                    page.locator("#win-answer").wait_for()
+                    assert "50 more days" in page.locator("#win-answer").inner_text()
+                    for kind in ("open","length","close"):
+                        page.locator(f'[data-match="{kind}"]').click()
+                        before=page.url
+                        page.locator("#win-next").click()
+                        assert page.url!=before and "match="+kind in page.url
+                    page.locator("#winters summary").click()
+                    assert page.locator("#win-body tr").count()==33
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                page.set_viewport_size({"width":1280,"height":900})
                 page.goto(url)
                 page.locator("#detail").wait_for()
                 assert page.locator("#plot .bar").count()==4

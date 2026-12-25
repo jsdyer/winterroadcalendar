@@ -50,7 +50,7 @@ def guide(tool, title, description, path, prefix, content):
 <link rel="stylesheet" href="{prefix}style.css"><link rel="icon" href="{prefix}favicon.svg"><script type="application/ld+json">{structured}</script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head><body data-tool-id="{escape(tool['id'])}">
 <header class="mast"><a class="brand" href="https://coolcode.ca/">CoolCode<span>.ca</span></a><a href="{prefix}">Winter Road Calendar</a></header>
-<main class="guide">{content}<p class="note">Historical records from the NWT Bureau of Statistics and GNWT Department of Infrastructure. For present travel conditions, consult <a href="https://www.inf.gov.nt.ca/en/services/highway-conditions-map-drivenwt">DriveNWT</a>.</p><p><a href="{prefix}#sources">Source notes and download</a> · <a href="https://www.statsnwt.ca/en/node/1073">Original workbook</a></p></main>
+<main class="guide">{content}<p class="note">Historical records from the NWT Bureau of Statistics and GNWT Department of Infrastructure. For present travel conditions, consult <a href="https://drivenwt.ca/">DriveNWT</a>.</p><p><a href="{prefix}#sources">Source notes and download</a> · <a href="https://www.statsnwt.ca/en/node/1073">Original workbook</a></p></main>
 <footer><a href="https://coolcode.ca/">CoolCode.ca</a><a href="https://coolcode.ca/report/?tool={escape(tool['id'])}">Report an issue</a></footer></body></html>"""
 
 
@@ -81,10 +81,10 @@ def generate(stage, tool):
         reference = json.loads(reference_path.read_text(encoding="utf-8"))
         reference_note = (
             '<p><strong>Newer GNWT Infrastructure reference.</strong> '
-            f'<a href="{escape(reference["pdf"], quote=True)}">Historical dates through {escape(reference["latest_winter"])} (PDF)</a>, '
-            f'updated {shown(reference["updated"])}. '
+            f'<a href="{escape(reference["workbook"], quote=True)}">Historical dates through {escape(reference["latest_winter"])} (XLSX)</a>, '
+            f'issued {shown(reference["issued"])}. '
             f'<a href="{escape(reference["index"], quote=True)}">Publisher’s index</a>. '
-            'The chart and CSV use the Bureau of Statistics workbook.</p>'
+            'The paired winters use this Infrastructure edition. The full calendar and CSV retain the Bureau of Statistics edition.</p>'
         )
     page = page.replace("<!-- infrastructure-reference -->", reference_note)
     if "mackenzie-river-crossing-at-tsiigehtchic" in routes:

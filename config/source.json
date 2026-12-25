@@ -3,10 +3,14 @@
   "workbook": "https://www.statsnwt.ca/sites/default/files/documents/Table%20108-Winter%20Road%20Opening%20and%20Closing%20Dates%2C%201993_94%20to%202024.xlsx",
   "issued": "2025-08-31",
   "infrastructure_reference": {
-    "index": "https://www.inf.gov.nt.ca/en/services/highways-ferries-and-winter-roads/winter-roads-average-openclose-dates",
-    "pdf": "https://www.inf.gov.nt.ca/sites/inf/files/resources/historical_open_and_close_dates_of_winter_roads_ice_roads_and_ice_crossings_2026_0.pdf",
-    "updated": "2026-11-17",
-    "latest_winter": "2025–26"
+    "index": "https://gnwt.ca/resources/historical-open-and-close-dates-winter-roads-ice-roads-and-ice-crossings",
+    "workbook": "https://gnwt.ca/sites/default/files/documents/Historical%20open%20and%20close%20dates%20of%20winter%20roads%2C%20ice%20roads%20and%20ice%20crossings%20%28Dec%202026%29%20-%20EN.xlsx",
+    "issued": "2026-12-16",
+    "first": 1993,
+    "last": 2025,
+    "latest_winter": "2025–26",
+    "sha256": "cc8cea6d329eff5d205884b24bfcd225708194993e31a6135fe239be7fa4e2ee",
+    "archive": "infrastructure-2026-12-16.json"
   },
   "sheets": ["Winter Roads", "Ice Roads", "Ice Crossings", "Private Mining Roads"],
   "display_names": {

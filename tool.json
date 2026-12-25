@@ -19,7 +19,7 @@
   "data_info": {
     "mode": "snapshot",
     "detail": "Historical opening and closing records from the NWT Bureau of Statistics and Department of Infrastructure.",
-    "cadence": "Monthly link checks for the GNWT PDF reference. Historical workbook imported after review.",
+    "cadence": "Monthly GNWT workbook checks. Historical editions imported after review.",
     "probes": [
       {
         "label": "Source issued",

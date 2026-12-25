@@ -43,7 +43,7 @@ class ArchiveTests(unittest.TestCase):
             archive = json.loads((stage/"data/history.json").read_text())
             reference = json.loads((stage/"data/reference-status.json").read_text())
             page = (stage/"index.html").read_text()
-            self.assertIn(reference["pdf"], page)
+            self.assertIn(reference["workbook"], page)
             self.assertIn(reference["latest_winter"], page)
             self.assertIn('"datePublished": "' + archive["source"]["issued"] + '"', page)
             routes = archive["routes"]
